@@ -5,7 +5,7 @@ each prediction with SHAP. A tuned Random Forest, trained on 12,330 sessions fro
 the UCI Online Shoppers Purchasing Intention dataset, is served through a Streamlit
 app that verifies its model file and reproduces the training preprocessing exactly.
 
-**Python 3.12 · scikit-learn · SHAP · Streamlit · pytest**
+**Python · scikit-learn · SHAP · Streamlit · pytest**
 
 > **Credit:** the model, its experiments and the first version of the app are by
 > [Harshitha724](https://github.com/Harshitha724/Online-shopping-intent-predictor).
@@ -14,9 +14,11 @@ app that verifies its model file and reproduces the training preprocessing exact
 
 ## Live app
 
-This version has not been deployed yet; see [Deployment](#deployment).
+**[clickstream-purchase-intent.streamlit.app](https://clickstream-purchase-intent.streamlit.app/)**
 
-The original version is at
+The app sleeps when unused, so the first visit may take a minute to load.
+
+The original version is a separate app at
 [online-shopping-intent-predictor.streamlit.app](https://online-shopping-intent-predictor-ngxme7ivmaef6xfbrrtjpx.streamlit.app/).
 It runs the original code, so its predictions differ from this repository's.
 
@@ -171,12 +173,12 @@ model instead: the SHAP values are identical, and it avoids an 80 MB download.
 
 ## Run locally
 
-Requires Python 3.12.
+Requires Python 3.12 or later; tested on 3.12 and 3.14.
 
 ```bash
 git clone https://github.com/safalyareddy/Clickstream-Purchase-Intent-Classifier.git
 cd Clickstream-Purchase-Intent-Classifier
-python3.12 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
@@ -201,7 +203,8 @@ The tests use the real published model and cover:
   unverified files.
 - **App:** cold start, a full prediction, invalid input and an unavailable model.
 
-GitHub Actions runs them on pull requests and on pushes to `main`.
+GitHub Actions runs them on Python 3.12 and 3.14, on pull requests and on pushes to
+`main`.
 
 ### Reproducing the preprocessing
 
@@ -223,14 +226,14 @@ The app is set up for the free tier of
 1. Sign in at [share.streamlit.io](https://share.streamlit.io/) with GitHub.
 2. Choose **Create app**, then deploy from an existing GitHub repository.
 3. Select this repository, branch `main`, and main file `app.py`.
-4. Open **Advanced settings** and choose **Python 3.12**.
-5. Choose **Deploy** and wait for the dependencies to install.
+4. Choose **Deploy** and wait for the dependencies to install.
 
 Free apps go to sleep after 12 hours without traffic. The next visitor wakes the app,
 which may need to download the model again.
 
-`scikit-learn` is pinned to 1.6.1 because the model was saved with that version and
-fails to load on 1.10.
+The model was saved with `scikit-learn` 1.6.1, which has no prebuilt package for Python
+3.14, which new Streamlit apps may use. The app pins 1.7.2 instead, which gives
+identical probabilities for all 2,441 test sessions. Release 1.10 cannot load the model.
 
 ## Repository structure
 

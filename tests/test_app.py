@@ -4,7 +4,7 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from purchase_intent import artifacts
+from purchase_intent import artifacts, charts
 
 APP = str(Path(__file__).parent.parent / "app.py")
 
@@ -57,3 +57,15 @@ def test_unavailable_model_hides_internal_details(monkeypatch):
     assert not app.exception
     assert "unavailable" in app.error[0].value
     assert "internal detail" not in app.error[0].value
+
+
+def test_chart_failure_keeps_the_prediction_and_hides_the_traceback(model, monkeypatch):
+    def broken(explanation):
+        raise IndexError("internal detail")
+
+    monkeypatch.setattr(charts, "waterfall_png", broken)
+    app = start()
+    app.button[0].click().run()
+    assert not app.exception
+    assert "Likely to purchase" in app.success[0].value
+    assert "could not be drawn" in app.warning[0].value

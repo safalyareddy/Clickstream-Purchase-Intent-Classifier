@@ -1,5 +1,6 @@
 [client]
-# Tracebacks go to the server log, never to the browser.
+# Keep tracebacks out of the browser. Community Cloud still showed them with this
+# setting, so app.py also handles its own errors.
 showErrorDetails = "none"
 toolbarMode = "viewer"
 

@@ -151,10 +151,13 @@ flowchart LR
 - **One process, no backend.** Streamlit runs the model directly.
 - **Loaded once.** `st.cache_resource` shares the model and explainer between users,
   and `st.cache_data` keeps the last 128 results.
+- **One worker thread** does all scoring and drawing, which keeps memory from growing with
+  the number of visitors.
 - **Clear failures.** Users see a short message; details go to the server log.
 
-Measured in a local container, which will differ from Streamlit's servers: about 510 MB
-peak memory, and under a second for a first prediction with its explanation.
+Measured in a local container, which will differ from Streamlit's servers: under a
+second for a first prediction with its explanation, and a peak of about 640 MB of memory
+after 120 predictions from groups of six simultaneous users.
 
 ### Model artifact
 
@@ -201,7 +204,8 @@ The tests use the real published model and cover:
 - **Explanations:** SHAP contributions add up to the predicted probability.
 - **Artifacts:** checksum mismatch, corrupted cache, retries, and no loading of
   unverified files.
-- **App:** cold start, a full prediction, invalid input and an unavailable model.
+- **Charts:** bars add up to the prediction, and drawing survives other users' activity.
+- **App:** cold start, a full prediction, invalid input, and model or chart failures.
 
 GitHub Actions runs them on Python 3.12 and 3.14, on pull requests and on pushes to
 `main`.
@@ -241,6 +245,7 @@ identical probabilities for all 2,441 test sessions. Release 1.10 cannot load th
 ├── app.py                        Streamlit interface
 ├── purchase_intent/
 │   ├── artifacts.py              Model download, verification and loading
+│   ├── charts.py                 Waterfall chart of an explanation
 │   ├── features.py               Input validation, encoding and scaling
 │   ├── predictor.py              Prediction and SHAP explanation
 │   └── preprocessing.json        Column order and scaler statistics

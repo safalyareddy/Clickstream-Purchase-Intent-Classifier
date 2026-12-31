@@ -4,16 +4,12 @@ Run with: streamlit run app.py
 """
 
 import logging
-import threading
+from concurrent.futures import ThreadPoolExecutor
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import shap
 import streamlit as st
 
 from purchase_intent.artifacts import ArtifactError, load_model
+from purchase_intent.charts import waterfall_png
 from purchase_intent.features import MONTHS, VISITOR_TYPES, Session
 from purchase_intent.predictor import build_explainer, predict
 
@@ -29,23 +25,30 @@ def get_model_and_explainer():
 
 
 @st.cache_resource
-def get_plot_lock():
-    """pyplot is not thread-safe and Streamlit runs each user in a thread."""
-    return threading.Lock()
+def get_worker():
+    """One thread that does all scoring and drawing.
+
+    Streamlit runs every visitor in a new thread. Doing the heavy work there made
+    memory grow with the number of visitors, because the allocator keeps separate
+    pools for each thread.
+    """
+    return ThreadPoolExecutor(max_workers=1)
+
+
+def predict_and_draw(model, explainer, session):
+    result = predict(model, explainer, session)
+    try:
+        chart = waterfall_png(result.explanation)
+    except Exception:
+        logger.exception("Chart failed")
+        chart = None
+    return result.will_purchase, result.probability, chart
 
 
 @st.cache_data(max_entries=128, show_spinner="Scoring the session...")
 def score(session):
-    return predict(*get_model_and_explainer(), session)
-
-
-def show_waterfall(explanation):
-    with get_plot_lock():
-        try:
-            shap.plots.waterfall(explanation, show=False, max_display=10)
-            st.pyplot(plt.gcf())
-        finally:
-            plt.close("all")
+    model, explainer = get_model_and_explainer()
+    return get_worker().submit(predict_and_draw, model, explainer, session).result()
 
 
 def session_form():
@@ -105,19 +108,22 @@ def session_form():
     )
 
 
-def show_result(result):
+def show_result(will_purchase, probability, chart):
     st.header("Result")
-    if result.will_purchase:
-        st.success(f"✅ Likely to purchase (model probability {result.probability:.1%})")
+    if will_purchase:
+        st.success(f"✅ Likely to purchase (model probability {probability:.1%})")
     else:
-        st.error(f"❌ Unlikely to purchase (model probability {result.probability:.1%})")
+        st.error(f"❌ Unlikely to purchase (model probability {probability:.1%})")
     st.caption(
         "The model was trained with balanced class weights and is not calibrated, so "
         "read this as a relative score, not the real chance of a sale."
     )
 
     st.header("Why did the model predict this?")
-    show_waterfall(result.explanation)
+    if chart is None:
+        st.warning("The explanation chart could not be drawn for this session.")
+        return
+    st.image(chart)
     st.caption(
         "Red bars push the prediction toward a purchase and blue bars push it away. "
         "Longer bars had more influence on this prediction."
@@ -151,7 +157,7 @@ def main():
         logger.exception("Prediction failed")
         st.error("Something went wrong while scoring this session. Please try again.")
         return
-    show_result(result)
+    show_result(*result)
 
 
 main()

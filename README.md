@@ -7,10 +7,6 @@ app that verifies its model file and reproduces the training preprocessing exact
 
 **Python · scikit-learn · SHAP · Streamlit · pytest**
 
-> **Credit:** the model, its experiments and the first version of the app are by
-> [Harshitha724](https://github.com/Harshitha724/Online-shopping-intent-predictor).
-> This repository adds the corrected inference pipeline, reliability work, tests
-> and documentation. See [What changed from the original](#what-changed-from-the-original).
 
 ## Live app
 

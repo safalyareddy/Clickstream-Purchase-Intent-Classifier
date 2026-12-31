@@ -1,7 +1,8 @@
-# Runtime dependencies for app.py, tested together on Python 3.12.
-# scikit-learn must stay at 1.6.1: the published model was serialized with it
-# and does not load on current releases.
-scikit-learn==1.6.1
+# Runtime dependencies for app.py, tested together on Python 3.12 and 3.14.
+# The published model was serialized with scikit-learn 1.6.1, which has no wheels
+# for Python 3.14. 1.7.2 has them and gives identical predictions; it logs an
+# InconsistentVersionWarning on load. Release 1.10 cannot load the model.
+scikit-learn==1.7.2
 streamlit==1.69.0
 pandas==3.1.2
 numpy==2.6.0

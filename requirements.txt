@@ -1,0 +1,11 @@
+# Runtime dependencies for app.py, tested together on Python 3.12.
+# scikit-learn must stay at 1.6.1: the published model was serialized with it
+# and does not load on current releases.
+scikit-learn==1.6.1
+streamlit==1.69.0
+pandas==3.1.2
+numpy==2.6.0
+scipy==1.18.1
+shap==0.54.1
+joblib==1.6.0
+matplotlib==3.11.2

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Downloaded at runtime and checked against a pinned SHA-256
+artifacts/
+
+# Raw dataset, only needed by scripts/build_preprocessing.py
+data/
+
+.env
+.streamlit/secrets.toml
+.DS_Store

@@ -1,0 +1,102 @@
+{
+  "feature_columns": [
+    "Administrative",
+    "Administrative_Duration",
+    "Informational",
+    "Informational_Duration",
+    "ProductRelated",
+    "ProductRelated_Duration",
+    "ExitRates",
+    "PageValues",
+    "SpecialDay",
+    "Weekend",
+    "IsHolidaySeason",
+    "Month_Dec",
+    "Month_Feb",
+    "Month_Jul",
+    "Month_June",
+    "Month_Mar",
+    "Month_May",
+    "Month_Nov",
+    "Month_Oct",
+    "Month_Sep",
+    "VisitorType_Other",
+    "VisitorType_Returning_Visitor",
+    "OperatingSystems_2",
+    "OperatingSystems_3",
+    "OperatingSystems_4",
+    "OperatingSystems_5",
+    "OperatingSystems_6",
+    "OperatingSystems_7",
+    "OperatingSystems_8",
+    "Browser_2",
+    "Browser_3",
+    "Browser_4",
+    "Browser_5",
+    "Browser_6",
+    "Browser_7",
+    "Browser_8",
+    "Browser_9",
+    "Browser_10",
+    "Browser_11",
+    "Browser_12",
+    "Browser_13",
+    "TrafficType_2",
+    "TrafficType_3",
+    "TrafficType_4",
+    "TrafficType_5",
+    "TrafficType_6",
+    "TrafficType_7",
+    "TrafficType_8",
+    "TrafficType_9",
+    "TrafficType_10",
+    "TrafficType_11",
+    "TrafficType_12",
+    "TrafficType_13",
+    "TrafficType_14",
+    "TrafficType_15",
+    "TrafficType_16",
+    "TrafficType_17",
+    "TrafficType_18",
+    "TrafficType_19",
+    "TrafficType_20"
+  ],
+  "scaler": {
+    "Administrative": {
+      "mean": 2.3426874231872183,
+      "scale": 3.3490961299353117
+    },
+    "Administrative_Duration": {
+      "mean": 82.21993843035837,
+      "scale": 179.49317041325034
+    },
+    "Informational": {
+      "mean": 0.510344121261778,
+      "scale": 1.2826623803757526
+    },
+    "Informational_Duration": {
+      "mean": 34.950622860904346,
+      "scale": 143.82095780411876
+    },
+    "ProductRelated": {
+      "mean": 32.101802539942646,
+      "scale": 44.81501740892303
+    },
+    "ProductRelated_Duration": {
+      "mean": 1207.2646873331057,
+      "scale": 1926.290508647472
+    },
+    "ExitRates": {
+      "mean": 0.04146876568015158,
+      "scale": 0.046143086245070235
+    },
+    "PageValues": {
+      "mean": 5.945606263840024,
+      "scale": 18.85910987749878
+    },
+    "SpecialDay": {
+      "mean": 0.062351495288816054,
+      "scale": 0.1999488898407865
+    }
+  }
+}

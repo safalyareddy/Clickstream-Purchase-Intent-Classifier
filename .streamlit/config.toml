@@ -1,0 +1,7 @@
+[client]
+# Tracebacks go to the server log, never to the browser.
+showErrorDetails = "none"
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false

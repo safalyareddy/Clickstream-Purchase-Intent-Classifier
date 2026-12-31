@@ -14,10 +14,6 @@ app that verifies its model file and reproduces the training preprocessing exact
 
 The app sleeps when unused, so the first visit may take a minute to load.
 
-The original version is a separate app at
-[online-shopping-intent-predictor.streamlit.app](https://online-shopping-intent-predictor-ngxme7ivmaef6xfbrrtjpx.streamlit.app/).
-It runs the original code, so its predictions differ from this repository's.
-
 ## Problem
 
 Only about 15% of the sessions in this dataset end in a purchase. Knowing which
